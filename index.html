@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan Collision Center | Premium Auto Restoration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'garage': {
+                            900: '#0a0a0f',
+                            800: '#13131f',
+                            700: '#1c1c2e',
+                            600: '#252540',
+                        },
+                        'neon': {
+                            red: '#ff003c',
+                            orange: '#ff5e00',
+                            cyan: '#00f0ff',
+                            amber: '#ffbf00'
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Orbitron', 'sans-serif'],
+                        'body': ['Rajdhani', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #0a0a0f;
+            color: #e2e8f0;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff003c;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff5e00;
+        }
+
+        /* Neon Glow Effects */
+        .neon-text-red {
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.5), 0 0 20px rgba(255, 0, 60, 0.3);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        .neon-border {
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.3), inset 0 0 20px rgba(255, 0, 60, 0.1);
+        }
+        
+        /* Lightning Animation */
+        @keyframes lightning-pulse {
+            0%, 100% { 
+                filter: drop-shadow(0 0 5px rgba(255, 0, 60, 0.8)) drop-shadow(0 0 10px rgba(255, 94, 0, 0.6));
+                transform: scale(1) rotate(0deg);
+            }
+            25% { 
+                filter: drop-shadow(0 0 20px rgba(255, 0, 60, 1)) drop-shadow(0 0 30px rgba(255, 94, 0, 0.9));
+                transform: scale(1.2) rotate(-5deg);
+            }
+            50% { 
+                filter: drop-shadow(0 0 5px rgba(255, 0, 60, 0.8)) drop-shadow(0 0 10px rgba(255, 94, 0, 0.6));
+                transform: scale(1) rotate(0deg);
+            }
+            75% { 
+                filter: drop-shadow(0 0 20px rgba(255, 0, 60, 1)) drop-shadow(0 0 30px rgba(255, 94, 0, 0.9));
+                transform: scale(1.2) rotate(5deg);
+            }
+        }
+        
+        .lightning-glow {
+            animation: lightning-pulse 2s ease-in-out infinite;
+        }
+        
+        .lightning-glow-delayed {
+            animation: lightning-pulse 2s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        /* Metallic Gradients */
+        .metallic-red {
+            background: linear-gradient(135deg, #ff003c 0%, #cc0030 50%, #990024 100%);
+        }
+        .metallic-dark {
+            background: linear-gradient(135deg, #2d2d44 0%, #1a1a2e 50%, #0f0f1a 100%);
+        }
+        
+        /* Grid Pattern */
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(255, 0, 60, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 60, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Hover Effects */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 0, 60, 0.1);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 0, 60, 0.5);
+            box-shadow: 0 20px 40px rgba(255, 0, 60, 0.2);
+        }
+        
+        /* Scan Line Effect */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff003c, transparent);
+            animation: scan 3s linear infinite;
+            opacity: 0.5;
+        }
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Button Hover */
+        .btn-primary {
+            background: linear-gradient(90deg, #ff003c, #ff5e00);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom {
+            overflow: hidden;
+        }
+        .img-zoom img {
+            transition: transform 0.5s;
+        }
+        .img-zoom:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-garage-900 text-gray-300 overflow-x-hidden">
+
+    <!-- Scan Line Effect -->
+    <div class="scan-line fixed pointer-events-none z-50"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 bg-garage-900/95 backdrop-blur-md border-b border-red-900/30 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <div class="relative w-12 h-12 mr-3">
+                        <div class="absolute inset-0 bg-gradient-to-br from-neon-red to-neon-orange rounded-lg transform rotate-45 group-hover:rotate-90 transition-transform duration-500"></div>
+                        <div class="absolute inset-1 bg-garage-900 rounded-lg flex items-center justify-center transform rotate-45">
+                            <i data-lucide="wrench" class="text-neon-red w-6 h-6 transform -rotate-45"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-2xl text-white tracking-wider">TITAN</span>
+                        <span class="font-display font-bold text-xl text-neon-red block -mt-1 tracking-widest text-sm">COLLISION CENTER</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#services" class="text-gray-300 hover:text-neon-red font-semibold tracking-wide transition-colors uppercase text-sm">Services</a>
+                    <a href="#about" class="text-gray-300 hover:text-neon-red font-semibold tracking-wide transition-colors uppercase text-sm">About</a>
+                    <a href="#gallery" class="text-gray-300 hover:text-neon-red font-semibold tracking-wide transition-colors uppercase text-sm">Gallery</a>
+                    <a href="#testimonials" class="text-gray-300 hover:text-neon-red font-semibold tracking-wide transition-colors uppercase text-sm">Reviews</a>
+                    <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="btn-primary px-6 py-3 rounded-sm text-white font-display font-bold tracking-wider uppercase text-sm">
+                        Get Estimate
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="p-2 text-neon-red">
+                        <i data-lucide="menu" class="w-8 h-8" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-50 hidden" id="mobile-menu-overlay" onclick="toggleMobileMenu()">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    </div>
+    <div class="mobile-menu fixed top-0 left-0 h-full w-80 bg-garage-800 z-50 shadow-2xl border-r border-red-900/30 p-6" id="mobile-menu">
+        <div class="flex justify-between items-center mb-12">
+            <span class="font-display font-bold text-xl text-white">MENU</span>
+            <button onclick="toggleMobileMenu()" class="p-2 text-neon-red">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+        </div>
+        <div class="space-y-6">
+            <a href="#services" onclick="toggleMobileMenu()" class="block text-xl font-display font-bold text-gray-300 hover:text-neon-red uppercase tracking-wider">Services</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block text-xl font-display font-bold text-gray-300 hover:text-neon-red uppercase tracking-wider">About</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block text-xl font-display font-bold text-gray-300 hover:text-neon-red uppercase tracking-wider">Gallery</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()" class="block text-xl font-display font-bold text-gray-300 hover:text-neon-red uppercase tracking-wider">Reviews</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-xl font-display font-bold text-neon-red uppercase tracking-wider">Get Estimate</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Auto Shop" 
+                 class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-garage-900 via-garage-900/80 to-garage-900"></div>
+            <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        </div>
+
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-red/10 rounded-full filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-orange/10 rounded-full filter blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-block mb-6 px-4 py-2 border border-neon-red/50 rounded-sm bg-neon-red/10">
+                <span class="text-neon-red font-display font-bold tracking-widest text-sm uppercase">Certified Collision Repair Center</span>
+            </div>
+            
+            <h1 class="font-display font-black text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight uppercase tracking-tight">
+                Restore Your<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-red to-neon-orange neon-text-red">Ride's Glory</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-3xl mx-auto font-light">
+                Precision auto body repair with factory-certified technicians. 
+                Lifetime warranty on all repairs. Insurance approved.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="btn-primary px-10 py-4 rounded-sm text-white font-display font-bold tracking-wider uppercase text-lg w-full sm:w-auto">
+                    Free Estimate
+                </button>
+                <button onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" class="px-10 py-4 border-2 border-gray-600 text-gray-300 rounded-sm font-display font-bold tracking-wider uppercase text-lg hover:border-neon-red hover:text-neon-red transition-all w-full sm:w-auto">
+                    Our Services
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-white mb-2">18+</div>
+                    <div class="text-neon-red text-sm uppercase tracking-widest">Years Experience</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-white mb-2">35k+</div>
+                    <div class="text-neon-red text-sm uppercase tracking-widest">Repairs Done</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-white mb-2">100%</div>
+                    <div class="text-neon-red text-sm uppercase tracking-widest">Guaranteed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-display font-bold text-white mb-2">24/7</div>
+                    <div class="text-neon-red text-sm uppercase tracking-widest">Towing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-neon-red"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-garage-800 relative">
+        <div class="absolute inset-0 grid-pattern opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-neon-red font-display font-bold tracking-widest text-sm uppercase mb-4 block">What We Do</span>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6 uppercase">Professional Services</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-neon-red to-neon-orange mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-garage-700 p-8 rounded-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neon-red/5 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-garage-600 rounded-sm flex items-center justify-center mb-6 border border-neon-red/30">
+                        <i data-lucide="hammer" class="w-8 h-8 text-neon-red"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-4 uppercase">Collision Repair</h3>
+                    <p class="text-gray-400 mb-6">Complete structural and cosmetic repairs using factory-specified procedures and OEM parts.</p>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-red mr-2"></i> Frame Straightening</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-red mr-2"></i> Dent Removal</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-red mr-2"></i> Panel Replacement</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-garage-700 p-8 rounded-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neon-orange/5 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-garage-600 rounded-sm flex items-center justify-center mb-6 border border-neon-orange/30">
+                        <i data-lucide="spray-can" class="w-8 h-8 text-neon-orange"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-4 uppercase">Custom Paint</h3>
+                    <p class="text-gray-400 mb-6">State-of-the-art paint booth with color matching technology and premium clear coat finishes.</p>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-orange mr-2"></i> Computer Color Match</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-orange mr-2"></i> Pearl & Metallic</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-orange mr-2"></i> Ceramic Coating</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-garage-700 p-8 rounded-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neon-cyan/5 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-garage-600 rounded-sm flex items-center justify-center mb-6 border border-neon-cyan/30">
+                        <i data-lucide="gauge" class="w-8 h-8 text-neon-cyan"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-4 uppercase">Detailing</h3>
+                    <p class="text-gray-400 mb-6">Concours-level detailing services to restore and protect your vehicle's appearance.</p>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-cyan mr-2"></i> Paint Correction</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-cyan mr-2"></i> Interior Restoration</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-cyan mr-2"></i> PPF Installation</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-garage-700 p-8 rounded-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-neon-amber/5 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-garage-600 rounded-sm flex items-center justify-center mb-6 border border-neon-amber/30">
+                        <i data-lucide="truck" class="w-8 h-8 text-neon-amber"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-4 uppercase">24/7 Towing</h3>
+                    <p class="text-gray-400 mb-6">Emergency towing and roadside assistance available around the clock.</p>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-amber mr-2"></i> Accident Recovery</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-amber mr-2"></i> Flatbed Service</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-neon-amber mr-2"></i> Jump Starts</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-garage-700 p-8 rounded-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-garage-600 rounded-sm flex items-center justify-center mb-6 border border-purple-500/30">
+                        <i data-lucide="file-check" class="w-8 h-8 text-purple-500"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-4 uppercase">Insurance Claims</h3>
+                    <p class="text-gray-400 mb-6">We handle all insurance paperwork and negotiations directly with your provider.</p>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-500 mr-2"></i> Direct Billing</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-500 mr-2"></i> Rental Coordination</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-purple-500 mr-2"></i> Supplement Handling</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-garage-700 p-8 rounded-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-full transform translate-x-16 -translate-y-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-garage-600 rounded-sm flex items-center justify-center mb-6 border border-green-500/30">
+                        <i data-lucide="scan" class="w-8 h-8 text-green-500"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-4 uppercase">ADAS Calibration</h3>
+                    <p class="text-gray-400 mb-6">Advanced driver assistance system calibration using OEM diagnostic equipment.</p>
+                    <ul class="space-y-2 text-gray-500 text-sm">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-500 mr-2"></i> Camera Alignment</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-500 mr-2"></i> Radar Calibration</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-green-500 mr-2"></i> Sensor Programming</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-garage-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-neon-red/5 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-neon-red to-neon-orange rounded-sm opacity-20 blur-lg"></div>
+                    <div class="relative img-zoom rounded-sm overflow-hidden border border-red-900/30">
+                        <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=800&q=80" 
+                             alt="Mechanic at work" 
+                             class="w-full h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-garage-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="bg-garage-900/90 backdrop-blur-sm p-6 rounded-sm border border-red-900/30">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-neon-red rounded-full flex items-center justify-center">
+                                        <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-display font-bold text-white">ASE Certified</div>
+                                        <div class="text-gray-400 text-sm">Master Repair Facility</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="text-neon-red font-display font-bold tracking-widest text-sm uppercase mb-4 block">About Us</span>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6 uppercase leading-tight">
+                        Craftsmanship Meets<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-red to-neon-orange">Technology</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                        Founded in 2006, Titan Collision Center has been the trusted choice for collision repair in the greater Metroplex area. Our 22,000 sq ft facility houses the latest in automotive repair technology.
+                    </p>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        From minor dents to major collision damage, our ASE and I-CAR certified technicians restore your vehicle to pre-accident condition using manufacturer-approved procedures.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-neon-red mt-1"></i>
+                            <div>
+                                <div class="font-display font-bold text-white">Lifetime Warranty</div>
+                                <div class="text-gray-500 text-sm">On all repairs</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="clock" class="w-6 h-6 text-neon-red mt-1"></i>
+                            <div>
+                                <div class="font-display font-bold text-white">Fast Turnaround</div>
+                                <div class="text-gray-500 text-sm">Average 3-5 days</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="car" class="w-6 h-6 text-neon-red mt-1"></i>
+                            <div>
+                                <div class="font-display font-bold text-white">OEM Parts</div>
+                                <div class="text-gray-500 text-sm">Genuine components</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="users" class="w-6 h-6 text-neon-red mt-1"></i>
+                            <div>
+                                <div class="font-display font-bold text-white">Expert Team</div>
+                                <div class="text-gray-500 text-sm">Certified technicians</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="btn-primary px-8 py-4 rounded-sm text-white font-display font-bold tracking-wider uppercase">
+                        Meet Our Team
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-garage-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-neon-red font-display font-bold tracking-widest text-sm uppercase mb-4 block">Portfolio</span>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6 uppercase">Before & After</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-neon-red to-neon-orange mx-auto mb-8"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">See the transformation. Swipe to reveal the precision of our work.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer" onclick="openLightbox(0)">
+                    <div class="aspect-[4/3] bg-garage-700 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80" 
+                             alt="Car Repair" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-garage-900 via-garage-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <div class="text-neon-red font-display font-bold text-sm uppercase mb-1">Collision Repair</div>
+                            <div class="text-white font-bold text-xl">2019 BMW M4</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer" onclick="openLightbox(1)">
+                    <div class="aspect-[4/3] bg-garage-700 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80" 
+                             alt="Car Paint" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-garage-900 via-garage-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <div class="text-neon-orange font-display font-bold text-sm uppercase mb-1">Custom Paint</div>
+                            <div class="text-white font-bold text-xl">2021 Mustang GT</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer" onclick="openLightbox(2)">
+                    <div class="aspect-[4/3] bg-garage-700 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" 
+                             alt="Classic Restoration" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-garage-900 via-garage-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <div class="text-neon-cyan font-display font-bold text-sm uppercase mb-1">Restoration</div>
+                            <div class="text-white font-bold text-xl">1967 Camaro SS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer" onclick="openLightbox(3)">
+                    <div class="aspect-[4/3] bg-garage-700 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=600&q=80" 
+                             alt="Detailing" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-garage-900 via-garage-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <div class="text-neon-amber font-display font-bold text-sm uppercase mb-1">Detailing</div>
+                            <div class="text-white font-bold text-xl">2023 Porsche 911</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer" onclick="openLightbox(4)">
+                    <div class="aspect-[4/3] bg-garage-700 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80" 
+                             alt="Frame Repair" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-garage-900 via-garage-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <div class="text-purple-500 font-display font-bold text-sm uppercase mb-1">Frame Repair</div>
+                            <div class="text-white font-bold text-xl">2020 F-150 Raptor</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer" onclick="openLightbox(5)">
+                    <div class="aspect-[4/3] bg-garage-700 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=600&q=80" 
+                             alt="Luxury Repair" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-garage-900 via-garage-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <div class="text-green-500 font-display font-bold text-sm uppercase mb-1">Luxury Repair</div>
+                            <div class="text-white font-bold text-xl">2022 Mercedes S-Class</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 bg-garage-900 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-garage-800 to-garage-900"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-neon-red font-display font-bold tracking-widest text-sm uppercase mb-4 block">Testimonials</span>
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6 uppercase">Customer Reviews</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-neon-red to-neon-orange mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-garage-800 p-8 rounded-sm border border-red-900/20 relative">
+                    <div class="absolute -top-4 left-8 w-8 h-8 bg-neon-red rounded-full flex items-center justify-center">
+                        <i data-lucide="quote" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="flex text-neon-orange mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-400 mb-6 italic">"After a nasty fender bender, Titan Collision had my Tesla looking brand new. The paint match is perfect and the customer service was exceptional."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-garage-700 rounded-full flex items-center justify-center">
+                            <span class="font-display font-bold text-neon-red">MK</span>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-white">Marcus Kane</div>
+                            <div class="text-gray-500 text-sm">Tesla Model 3 Owner</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-garage-800 p-8 rounded-sm border border-red-900/20 relative">
+                    <div class="absolute -top-4 left-8 w-8 h-8 bg-neon-red rounded-full flex items-center justify-center">
+                        <i data-lucide="quote" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="flex text-neon-orange mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-400 mb-6 italic">"They handled everything with my insurance company and kept me updated throughout the entire repair process. Highly recommend!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-garage-700 rounded-full flex items-center justify-center">
+                            <span class="font-display font-bold text-neon-red">JL</span>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-white">Jennifer Lopez</div>
+                            <div class="text-gray-500 text-sm">Honda CR-V Owner</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-garage-800 p-8 rounded-sm border border-red-900/20 relative">
+                    <div class="absolute -top-4 left-8 w-8 h-8 bg-neon-red rounded-full flex items-center justify-center">
+                        <i data-lucide="quote" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="flex text-neon-orange mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-400 mb-6 italic">"Brought my classic Mustang in for a full restoration. The attention to detail was incredible. It looks better than when it rolled off the lot in 1967!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-garage-700 rounded-full flex items-center justify-center">
+                            <span class="font-display font-bold text-neon-red">DR</span>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-white">David Rodriguez</div>
+                            <div class="text-gray-500 text-sm">Classic Car Collector</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-garage-800 relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-neon-red font-display font-bold tracking-widest text-sm uppercase mb-4 block">Contact Us</span>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-6 uppercase">Get Your Free<br>Estimate Today</h2>
+                    <p class="text-gray-400 text-lg mb-8">24/7 Emergency towing available. Call now for immediate assistance.</p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-garage-700 rounded-sm flex items-center justify-center border border-neon-red/30">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-neon-red"></i>
+                            </div>
+                            <div>
+                                <div class="text-gray-500 text-sm uppercase tracking-wider">Location</div>
+                                <div class="text-white font-semibold text-lg">1847 Ironworks Boulevard, Unit 12<br>Riverside Industrial Park, AZ 85054</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-garage-700 rounded-sm flex items-center justify-center border border-neon-red/30">
+                                <i data-lucide="phone" class="w-6 h-6 text-neon-red"></i>
+                            </div>
+                            <div>
+                                <div class="text-gray-500 text-sm uppercase tracking-wider">Phone</div>
+                                <div class="text-white font-semibold text-lg">(602) 555-8472</div>
+                                <div class="text-neon-red text-sm">Emergency: (602) 555-8472</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-garage-700 rounded-sm flex items-center justify-center border border-neon-red/30">
+                                <i data-lucide="clock" class="w-6 h-6 text-neon-red"></i>
+                            </div>
+                            <div>
+                                <div class="text-gray-500 text-sm uppercase tracking-wider">Hours</div>
+                                <div class="text-white font-semibold text-lg">Mon-Fri: 7AM - 7PM</div>
+                                <div class="text-gray-400 text-sm">Sat: 8AM - 4PM | Sun: Closed</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-garage-700 rounded-sm flex items-center justify-center border border-gray-600 hover:border-neon-red hover:text-neon-red transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-garage-700 rounded-sm flex items-center justify-center border border-gray-600 hover:border-neon-red hover:text-neon-red transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-garage-700 rounded-sm flex items-center justify-center border border-gray-600 hover:border-neon-red hover:text-neon-red transition-all">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-garage-700 p-8 rounded-sm border border-red-900/30">
+                    <form onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">First Name</label>
+                                <input type="text" required class="w-full bg-garage-800 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-neon-red focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Last Name</label>
+                                <input type="text" required class="w-full bg-garage-800 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-neon-red focus:outline-none transition-colors">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Email</label>
+                            <input type="email" required class="w-full bg-garage-800 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-neon-red focus:outline-none transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Phone</label>
+                            <input type="tel" class="w-full bg-garage-800 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-neon-red focus:outline-none transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Vehicle Info</label>
+                            <input type="text" placeholder="Year, Make, Model" class="w-full bg-garage-800 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-neon-red focus:outline-none transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm uppercase tracking-wider mb-2">Message</label>
+                            <textarea rows="4" placeholder="Describe the damage..." class="w-full bg-garage-800 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-neon-red focus:outline-none transition-colors resize-none"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full py-4 rounded-sm text-white font-display font-bold tracking-wider uppercase text-lg">
+                            Request Estimate
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-garage-900 border-t border-red-900/20 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="relative w-10 h-10 mr-3">
+                            <div class="absolute inset-0 bg-gradient-to-br from-neon-red to-neon-orange rounded-sm transform rotate-45"></div>
+                            <div class="absolute inset-1 bg-garage-900 rounded-sm flex items-center justify-center transform rotate-45">
+                                <i data-lucide="wrench" class="text-neon-red w-5 h-5 transform -rotate-45"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-xl text-white">TITAN</span>
+                            <span class="font-display font-bold text-neon-red block -mt-1 text-xs tracking-widest">COLLISION CENTER</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 mb-6 max-w-md">Premium collision repair and auto body services. Lifetime warranty on all repairs. ASE Certified Master Repair Facility.</p>
+                    <div class="flex gap-4">
+                        <div class="flex items-center gap-2 text-gray-400">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-neon-red"></i>
+                            <span class="text-sm">Licensed & Insured</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-400">
+                            <i data-lucide="award" class="w-5 h-5 text-neon-red"></i>
+                            <span class="text-sm">ASE Certified</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4 uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Collision Repair</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Paint & Finish</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Frame Straightening</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Detailing</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Glass Replacement</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4 uppercase tracking-wider">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="#" class="hover:text-neon-red transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Our Team</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-neon-red transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-red-900/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">&copy; 2024 Titan Collision Center. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-600">
+                    <a href="#" class="hover:text-neon-red transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-neon-red transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-neon-red transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Powered by UltimateAppsCA Footer -->
+    <div class="bg-black py-6 relative overflow-hidden border-t border-red-900/30">
+        <div class="absolute inset-0 bg-gradient-to-r from-neon-red/5 via-transparent to-neon-orange/5"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex items-center justify-center gap-4">
+                <svg class="w-7 h-7 text-neon-red lightning-glow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <span class="text-gray-400 font-display font-medium tracking-wide text-sm md:text-base uppercase">
+                    Powered and managed by <span class="text-neon-red font-bold">UltimateAppsCA</span>
+                </span>
+                <svg class="w-7 h-7 text-neon-orange lightning-glow-delayed" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="fixed bottom-24 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300" id="toast">
+        <div class="bg-garage-800 border border-neon-red/50 text-white px-6 py-4 rounded-sm shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 bg-neon-red rounded-full flex items-center justify-center">
+                <i data-lucide="check" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+                <p class="font-display font-bold" id="toast-title">Success</p>
+                <p class="text-gray-400 text-sm" id="toast-message">Message sent successfully</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const icon = document.getElementById('menu-icon');
+            
+            if(menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                overlay.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                menu.classList.add('open');
+                overlay.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'shadow-neon-red/10');
+            } else {
+                navbar.classList.remove('shadow-lg', 'shadow-neon-red/10');
+            }
+        });
+
+        // Form Handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            showToast('Estimate Requested', 'We will contact you within 24 hours');
+            e.target.reset();
+        }
+
+        // Toast Function
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Lightbox Function (placeholder for gallery expansion)
+        function openLightbox(index) {
+            showToast('Gallery', 'Image viewer would open here');
+        }
+    </script>
+</body>
+</html>
